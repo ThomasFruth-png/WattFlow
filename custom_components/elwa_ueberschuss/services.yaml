@@ -1,0 +1,50 @@
+manual_start:
+  name: Manuellen PV-Betrieb starten
+  description: Startet einen begrenzten Lauf nur mit freiem PV-Überschuss und den bestehenden Schutzfunktionen. Die Automatik muss aus sein.
+  fields:
+    entry_id:
+      name: Integration
+      required: true
+      selector:
+        config_entry:
+          integration: elwa_ueberschuss
+    power_w:
+      name: Leistungsobergrenze
+      required: true
+      selector:
+        number:
+          min: 100
+          max: 3500
+          step: 1
+          unit_of_measurement: W
+          mode: box
+    duration_min:
+      name: Maximale Laufzeit
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 30
+          step: 1
+          unit_of_measurement: min
+          mode: box
+manual_stop:
+  name: Manuellen Betrieb beenden
+  description: Beendet nur den manuellen Lauf. Die Automatik startet nicht von selbst.
+  fields:
+    entry_id:
+      name: Integration
+      required: true
+      selector:
+        config_entry:
+          integration: elwa_ueberschuss
+stop_control:
+  name: ELWA-Steuerung ausschalten
+  description: Beendet Automatik oder manuellen Betrieb und fordert 0 W an, sofern nur diese Integration zuständig ist. Die tatsächliche Heizleistung separat prüfen.
+  fields:
+    entry_id:
+      name: Integration
+      required: true
+      selector:
+        config_entry:
+          integration: elwa_ueberschuss

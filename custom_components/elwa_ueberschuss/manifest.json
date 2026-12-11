@@ -1,0 +1,17 @@
+{
+  "domain": "elwa_ueberschuss",
+  "name": "ELWA Überschuss",
+  "codeowners": [
+    "@ThomasFruth-png"
+  ],
+  "config_flow": true,
+  "integration_type": "helper",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "0.4.5",
+  "after_dependencies": [
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/ThomasFruth-png/WattFlow#readme",
+  "issue_tracker": "https://github.com/ThomasFruth-png/WattFlow/issues"
+}

@@ -1,0 +1,17 @@
+# In Energie (Mobil) als manuelle Karte hinzufügen.
+# IDs entsprechen der frischen Testinstallation; bei dir unter Geräte/Entitäten prüfen.
+type: vertical-stack
+cards:
+  - type: custom:elwa-ueberschuss-card
+    entity: sensor.elwa_uberschuss_vorschau_sollleistung
+    max_power: 3500
+  - type: history-graph
+    title: ELWA – Soll, Ist und Netzleistung
+    hours_to_show: 1
+    entities:
+      - entity: sensor.elwa_uberschuss_vorschau_sollleistung
+        name: Heizvorgabe
+      - entity: sensor.elwa_power_shelly
+        name: Ist (ELWA)
+      - entity: sensor.grid_power_fast
+        name: Netz (Bezug positiv)

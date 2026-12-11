@@ -1,0 +1,136 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "1 · Messwerte",
+        "description": "Netzleistung und ELWA-Istleistung sind Pflicht. PV-Erzeugung und Puffertemperatur dienen der Anzeige. Deine laufende Regelung bleibt unverändert.",
+        "data": {
+          "grid": "Netzleistung am Hausanschluss",
+          "heater": "Gemessene ELWA-Heizleistung",
+          "pv": "PV-Gesamtleistung (optional)",
+          "temperature": "Puffertemperatur (optional)",
+          "ready": "PV-Heizfreigabe (optional)",
+          "grid_invert": "Netzvorzeichen umdrehen (Standard: Bezug positiv)"
+        }
+      },
+      "reconfigure": {
+        "title": "1 · Messwerte",
+        "description": "Netzleistung und ELWA-Istleistung sind Pflicht. PV-Erzeugung und Puffertemperatur dienen der Anzeige. Deine laufende Regelung bleibt unverändert.",
+        "data": {
+          "grid": "Netzleistung am Hausanschluss",
+          "heater": "Gemessene ELWA-Heizleistung",
+          "pv": "PV-Gesamtleistung (optional)",
+          "temperature": "Puffertemperatur (optional)",
+          "ready": "PV-Heizfreigabe (optional)",
+          "grid_invert": "Netzvorzeichen umdrehen (Standard: Bezug positiv)"
+        }
+      },
+      "batteries": {
+        "title": "2 · Akkus und Vorrang",
+        "description": "Je Akku nur einen Messwert wählen, oder einen echten Gesamtwert anstelle der Einzelwerte. Der Mindest-SOC ist eine optionale zusätzliche Freigabe. Die Integration steuert keine Akkus.",
+        "data": {
+          "storage": "Es gibt Akkus",
+          "batt_charge_positive": "Akkuleistung: Laden positiv",
+          "batt_discharge_positive": "Akkuleistung: Entladen positiv",
+          "soc_sources": "Ladezustand-Sensoren (optional)",
+          "min_soc_pct": "Mindest-SOC der ausgewählten Akkus (0 = aus)",
+          "battery_max_age_s": "Max. Alter der Akku-Leistungswerte"
+        }
+      },
+      "tuning": {
+        "title": "3 · Regelung und Grenzen",
+        "description": "Die Profile verändern nur das Hochregeln. Der Schutz bei Bezug und Akkuentladung bleibt gleich. Die Mindestleistung bitte am Heizstab prüfen.",
+        "data": {
+          "profile": "Regelprofil",
+          "reserve_w": "Einspeisereserve",
+          "start_export_w": "Startschwelle für echten PV-Überschuss",
+          "min_heat_w": "Kleinste nutzbare Heizleistung",
+          "max_w": "Begrenzung der Heizvorgabe"
+        }
+      },
+      "daily_energy": {
+        "title": "4 · Tagesenergie (optional)",
+        "description": "Wähle vorhandene Energie-Tageszähler (Wh, kWh oder MWh), die seit Mitternacht zählen. Keine Watt-Sensoren, Gesamtzähler oder saldierten Netzwerte auswählen. Nicht vorhandene Werte einfach freilassen. Die Auswahl ändert nichts an der Regelung.",
+        "data": {
+          "energy_import": "Netzbezug heute",
+          "energy_export": "Einspeisung heute",
+          "energy_heater": "ELWA-Verbrauch heute",
+          "energy_pv": "PV-Erzeugung heute",
+          "energy_house": "Hausverbrauch heute",
+          "energy_battery_charge": "Akkus geladen heute (gesamt)",
+          "energy_battery_discharge": "Akkus entladen heute (gesamt)"
+        }
+      },
+      "review": {
+        "title": "5 · Messwerte prüfen",
+        "description": "**Netz:** {grid}\n\n**ELWA:** {heater}\n\n**PV:** {pv}\n\n**Akkus (+ Laden / − Entladen):** {batteries}\n\n**Niedrigster SOC:** {soc}\n\n**Profil:** {profile} · **Reserve:** {reserve} W · **Start:** {start} W\n\n**Tageszähler für die Anzeige:** {daily_count}\n\n„–“ steht für fehlende oder alte Werte. Vorzeichen mit der Live-Anzeige abgleichen. Nur Vorschau, keine Gerätebefehle.",
+        "data": {
+          "confirm": "Vorschau mit diesen Quellen starten"
+        }
+      }
+    },
+    "error": {
+      "duplicate_sources": "Jede Messgröße nur einmal auswählen.",
+      "recursive_input": "Keinen eigenen Vorschau-Sensor als Eingang verwenden.",
+      "need_batt_power": "Mindestens einen Akkuleistungssensor auswählen oder Akkus deaktivieren.",
+      "too_many_sources": "Maximal acht Akkuleistungs- und acht Ladezustand-Sensoren.",
+      "need_soc": "Für einen Mindest-SOC mindestens einen Ladezustand-Sensor auswählen.",
+      "invalid_profile": "Bitte ein Regelprofil wählen.",
+      "invalid_limits": "Die Maximalleistung darf nicht unter der Mindestleistung liegen.",
+      "low_start_threshold": "Startschwelle muss mindestens Mindestleistung plus Reserve sein.",
+      "need_confirmation": "Bitte bestätige die Auswahl für die Vorschau.",
+      "need_energy_unit": "Bitte einen Tageszähler in Wh, kWh oder MWh auswählen."
+    },
+    "abort": {
+      "already_configured": "Diese ELWA-Vorschau ist bereits eingerichtet."
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "smooth": "Ruhig",
+        "balanced": "Ausgewogen",
+        "fast": "Schnell"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tarifarchiv und optionale Übergabe",
+        "description": "Für das Archiv echte, fortlaufende Energiezähler wählen (keine Tageszähler). Der Preis gilt nur für neue Messungen.\n\nDer zweite Teil ist optional: Live-Übergabe nur für den im Pilotaufbau verifizierten AC-ELWA-2-Hub elwa_modbus (Gerät 1), bestätigten Power Timeout von 10–30 s und ausgeschaltete Altregler. Speichern startet keine Heizung.",
+        "data": {
+          "register_feedback": "Modbus-Leistungsvorgabe: Rückmeldung des Registers 1000",
+          "confirmed_timeout_s": "Am Gerät bestätigter Power Timeout (0 = nicht bestätigt)",
+          "trial_cap_w": "Leistungslimit des Live-Tests",
+          "verified_legacy": "Ich habe Timeout, Quellen und die alleinige Zuständigkeit geprüft",
+          "archive_enabled": "Tarifarchiv aktivieren",
+          "meter_import": "Netzbezug gesamt · fortlaufender kWh-Zähler",
+          "meter_export": "Einspeisung gesamt",
+          "meter_pv": "PV-Erzeugung gesamt",
+          "meter_heater": "ELWA-Verbrauch gesamt",
+          "meter_house": "Hausverbrauch gesamt",
+          "meter_battery_charge": "Akkus geladen gesamt",
+          "meter_battery_discharge": "Akkus entladen gesamt",
+          "price_source": "Aktueller Tarif · Preis-Sensor oder Zahlenhelfer",
+          "price_fallback_unit": "Preiseinheit, nur falls Quelle keine Einheit hat",
+          "omni_pairs": "OmniBattery zuordnen (optional, nur Anzeige)"
+        },
+        "data_description": {
+          "omni_pairs": "Nur nötig, wenn ELWA die Akkuleistung aus einem anderen Gerät (z. B. Modbus) liest. Pro Akku den vorhandenen ELWA-Leistungssensor mit dem AC-Power-Sensor desselben Akkus in OmniBattery verbinden. Das ändert keine Regelquelle."
+        }
+      }
+    },
+    "error": {
+      "invalid_feedback": "Den vorhandenen Modbus-Sensor ELWA Modbus Leistungsvorgabe wählen.",
+      "invalid_timeout": "Nur am Gerät geprüfte 10–30 Sekunden eintragen.",
+      "invalid_trial_cap": "Leistungslimit zwischen 100 und 3500 W wählen.",
+      "missing_archive_meters": "Mindestens einen fortlaufenden Energiezähler wählen.",
+      "duplicate_sources": "Jeden Zähler nur einmal verwenden.",
+      "daily_is_not_total": "Tageszähler nicht als fortlaufenden Zähler verwenden.",
+      "need_energy_unit": "Energiezähler mit Wh, kWh oder MWh wählen.",
+      "price_unit_unsupported": "Preis muss in EUR/kWh oder ct/kWh vorliegen.",
+      "invalid_omni_pair": "Jeden ELWA-Leistungssensor und jeden OmniBattery-Akku nur einmal und passend zum selben Gerät zuordnen."
+    }
+  }
+}

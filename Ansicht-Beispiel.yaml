@@ -1,0 +1,17 @@
+# Als eigene Dashboard-Ansicht (ein Eintrag unter views:) hinzufügen.
+# Entitäts-ID der Vorschau-Sollleistung in deiner HA-Instanz prüfen.
+title: Solarwärme
+path: solarwaerme
+icon: mdi:solar-power
+type: panel
+cards:
+  - type: custom:elwa-energie-seite
+    entity: sensor.elwa_uberschuss_vorschau_sollleistung
+    battery_style: marstek-venus-e-v2
+    # Optionale Zuordnung nur, falls Geräteinformationen fehlen:
+    # battery_labels:
+    #   sensor.<akku_1_ac_power>: "Marstek L1"
+    #   sensor.<akku_2_ac_power>: "Marstek L3"
+    # battery_soc:
+    #   sensor.<akku_1_ac_power>: sensor.<akku_1_battery_soc>
+    #   sensor.<akku_2_ac_power>: sensor.<akku_2_battery_soc>

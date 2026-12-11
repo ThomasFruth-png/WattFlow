@@ -1,0 +1,39 @@
+# Als manuelle Karte in einer neuen Ansicht einfügen. Benötigt kein JavaScript.
+# Entitäts-IDs sind Beispiele; mit der eigenen HA-Installation abgleichen.
+type: vertical-stack
+cards:
+  - type: markdown
+    title: Solarwärme
+    content: |-
+      {% set e = 'sensor.elwa_uberschuss_vorschau_sollleistung' %}
+      {% if state_attr(e, 'fault') == true %}
+      **Steuerung gestoppt**
+      {% elif state_attr(e, 'mode') == 'manual' %}
+      **Manuell aktiv** · Sollwert {{ states(e) }} W
+      {% elif state_attr(e, 'mode') == 'active' %}
+      **Automatik aktiv** · Sollwert {{ states(e) }} W
+      {% elif states(e) not in ['unknown', 'unavailable'] %}
+      **Vorschau** · simulierte Heizvorgabe {{ states(e) }} W
+      {% else %}
+      **Steuerung nicht verfügbar**
+      {% endif %}
+
+      {{ state_attr(e, 'reason') or 'Keine Messwerte der Integration verfügbar.' }}
+  - type: horizontal-stack
+    cards:
+      - type: tile
+        entity: sensor.elwa_power_shelly
+        name: Heizleistung
+        icon: mdi:radiator
+      - type: tile
+        entity: sensor.elwa_temperatur_1
+        name: Puffertemperatur
+        icon: mdi:thermometer-water
+  - type: tile
+    entity: switch.elwa_uberschuss_vorschau_automatik
+    name: Live-Steuerung
+    icon: mdi:water-boiler-auto
+    tap_action:
+      action: more-info
+    icon_tap_action:
+      action: more-info

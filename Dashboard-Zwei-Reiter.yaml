@@ -1,0 +1,18 @@
+# In einem neuen HA-Dashboard im Raw-Konfigurationseditor einsetzen.
+# JS-Ressourcen: /local/elwa-energie-seite.js?v=0.4.5 und /local/elwa-archiv.js?v=0.4.5
+views:
+  - title: Solarwärme
+    path: solarwaerme
+    icon: mdi:water-boiler
+    type: panel
+    cards:
+      - type: custom:elwa-energie-seite
+        entity: sensor.elwa_uberschuss_vorschau_sollleistung
+        max_power: 3500
+        battery_style: marstek-venus-e-v2
+  - title: Archiv
+    path: tarifarchiv
+    icon: mdi:archive-clock-outline
+    type: panel
+    cards:
+      - type: custom:elwa-archiv

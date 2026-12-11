@@ -1,0 +1,136 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "1 · Metering",
+        "description": "Grid and actual heater power are required. PV and tank temperature are display-only. Your existing controller stays unchanged.",
+        "data": {
+          "grid": "Physical import/export power",
+          "heater": "Measured ELWA power",
+          "pv": "Total PV power (optional)",
+          "temperature": "Tank temperature (optional)",
+          "ready": "PV heating enabled (optional)",
+          "grid_invert": "Invert grid sign (default: import positive)"
+        }
+      },
+      "reconfigure": {
+        "title": "1 · Metering",
+        "description": "Grid and actual heater power are required. PV and tank temperature are display-only. Your existing controller stays unchanged.",
+        "data": {
+          "grid": "Physical import/export power",
+          "heater": "Measured ELWA power",
+          "pv": "Total PV power (optional)",
+          "temperature": "Tank temperature (optional)",
+          "ready": "PV heating enabled (optional)",
+          "grid_invert": "Invert grid sign (default: import positive)"
+        }
+      },
+      "batteries": {
+        "title": "2 · Batteries and priority",
+        "description": "Select one power sensor per battery, or one aggregate instead of the individual sensors. The minimum SOC is an optional additional restriction. This integration does not control batteries.",
+        "data": {
+          "storage": "Batteries are present",
+          "batt_charge_positive": "Battery power: positive when charging",
+          "batt_discharge_positive": "Battery power: positive when discharging",
+          "soc_sources": "SOC sensors (optional)",
+          "min_soc_pct": "Minimum measured SOC (0 = off)",
+          "battery_max_age_s": "Maximum battery measurement age"
+        }
+      },
+      "tuning": {
+        "title": "3 · Control and limits",
+        "description": "Profiles change the rise behaviour only. The import and discharging protections stay the same. Verify the smallest usable setpoint on the device.",
+        "data": {
+          "profile": "Regelprofil",
+          "reserve_w": "Export reserve",
+          "start_export_w": "Real PV surplus needed to start",
+          "min_heat_w": "Smallest usable heating power",
+          "max_w": "Maximum allowed setpoint"
+        }
+      },
+      "daily_energy": {
+        "title": "4 · Daily energy (optional)",
+        "description": "Select existing energy meters (Wh, kWh or MWh) that count from midnight. Do not select power sensors, lifetime totals, or net grid energy. Leave missing metrics blank. These settings are display only.",
+        "data": {
+          "energy_import": "Grid import today",
+          "energy_export": "Grid export today",
+          "energy_heater": "ELWA consumption today",
+          "energy_pv": "Solar generation today",
+          "energy_house": "Home consumption today",
+          "energy_battery_charge": "Battery charging energy today (combined)",
+          "energy_battery_discharge": "Battery discharging energy today (combined)"
+        }
+      },
+      "review": {
+        "title": "5 · Review measurements",
+        "description": "**Grid:** {grid}\n\n**ELWA:** {heater}\n\n**PV:** {pv}\n\n**Batteries (+ charge / − discharge):** {batteries}\n\n**Lowest SOC:** {soc}\n\n**Profile:** {profile} · **Reserve:** {reserve} W · **Start:** {start} W\n\n**Daily energy meters for display:** {daily_count}\n\nA dash indicates missing or stale data. Check polarity against your live readings. Preview only.",
+        "data": {
+          "confirm": "Start preview using these sources"
+        }
+      }
+    },
+    "error": {
+      "duplicate_sources": "Use each measurement source only once.",
+      "recursive_input": "Do not use the integration’s own preview sensors as input.",
+      "need_batt_power": "Select a battery power sensor or disable batteries.",
+      "too_many_sources": "At most eight battery power sensors and eight SOC sensors.",
+      "need_soc": "Select an SOC source to enable the minimum SOC.",
+      "invalid_profile": "Select a control profile.",
+      "invalid_limits": "The maximum must be at least the minimum.",
+      "low_start_threshold": "Start threshold must be at least the minimum power plus reserve.",
+      "need_confirmation": "Confirm the sources to start preview.",
+      "need_energy_unit": "Choose a daily energy meter in Wh, kWh or MWh."
+    },
+    "abort": {
+      "already_configured": "This ELWA preview is already configured."
+    }
+  },
+  "selector": {
+    "profile": {
+      "options": {
+        "smooth": "Smooth",
+        "balanced": "Balanced",
+        "fast": "Fast"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tariff archive and optional live handover",
+        "description": "For the archive use cumulative energy meters, not the daily counters. A new tariff only applies to new energy.\n\nLive is optional and requires the pilot's verified existing Modbus hub elwa_modbus (unit 1), a verified 10–30 s power timeout and disabled old writers. Saving does not arm heating.",
+        "data": {
+          "register_feedback": "Existing Modbus register 1000 feedback",
+          "confirmed_timeout_s": "Power timeout checked on device (0 = unverified)",
+          "trial_cap_w": "Live power ceiling",
+          "verified_legacy": "I verified the timeout, inputs and exclusive control.",
+          "archive_enabled": "Enable tariff archive",
+          "meter_import": "Cumulative grid import",
+          "meter_export": "Cumulative export",
+          "meter_pv": "Cumulative solar",
+          "meter_heater": "Cumulative ELWA consumption",
+          "meter_house": "Cumulative house demand",
+          "meter_battery_charge": "Cumulative battery charge",
+          "meter_battery_discharge": "Cumulative battery discharge",
+          "price_source": "Current tariff sensor or input number",
+          "price_fallback_unit": "Unit if the tariff source has none",
+          "omni_pairs": "Link Omnibattery devices (optional, display only)"
+        },
+        "data_description": {
+          "omni_pairs": "Only needed if ELWA reads battery power from a different device, such as Modbus. Pair each configured ELWA reading with the Omnibattery AC Power sensor for the same battery. This does not change control inputs."
+        }
+      }
+    },
+    "error": {
+      "invalid_feedback": "Choose the existing ELWA Modbus setpoint sensor.",
+      "invalid_timeout": "Verify a power timeout of 10–30 seconds on the unit.",
+      "invalid_trial_cap": "Select a live cap from 100 to 3500 W.",
+      "missing_archive_meters": "Select at least one cumulative meter.",
+      "duplicate_sources": "Use each source only once.",
+      "daily_is_not_total": "Select a cumulative meter, not a daily meter.",
+      "need_energy_unit": "Select a Wh, kWh or MWh meter.",
+      "price_unit_unsupported": "Price must be in EUR/kWh or ct/kWh.",
+      "invalid_omni_pair": "Choose each configured ELWA power sensor and each matching Omnibattery device only once."
+    }
+  }
+}
